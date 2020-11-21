@@ -1,0 +1,1 @@
+*madlib* is an opinionated compile-to-JS language which aims to be powerful and palatable blend between JavaScript and Haskell.
