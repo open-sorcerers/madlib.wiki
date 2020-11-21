@@ -7,9 +7,9 @@
 ## Features and Ideology
 
 *madlib* shares much of its syntax / ideology with JavaScript. Atop the "good stuff", it introduces functional programing concepts from other functional programming languages including:
- - [algebraic data types](#example-type-checking)
- - [function composition](#example-function-composition)
- - [pattern matching](#example-pattern-matching)
+ - algebraic data types
+ - function composition
+ - pattern matching
 
 ### Type-checking
 
