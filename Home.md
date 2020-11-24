@@ -136,15 +136,15 @@ Pattern matching is a powerful tool for specifying what to do in a given functio
 
 For functions:
 ```
-guessingGame :: Number -> Number -> String
-guessingGame = (saved, given) => (
-  where (given) {
-    is saved : "You guessed it!"
-    is _     : "You guessed wrong."
+greet = (greeting) => (
+  where (greeting) {
+    is "hello"   : "Hello right back at you!"
+    is "morning" : "Good morning!"
+    is "goodbye" : "Rude."
+    is "..."     : "Rude NPC"
+    is _         : "Hi there"
   }
 )
-// guess = saveAndGuessNumber(3)
-// guess(100) // "You guessed wrong."
 
 data User
   = KnownUser String
