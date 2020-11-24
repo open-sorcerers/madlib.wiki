@@ -136,14 +136,35 @@ Pattern matching is a powerful tool for specifying what to do in a given functio
 
 For functions:
 ```
+guessingGame :: Number -> Number -> String
+guessingGame = (saved, given) => (
+  where (given) {
+    is saved : "You guessed it!"
+    is _     : "You guessed wrong."
+  }
+)
+// guess = saveAndGuessNumber(3)
+// guess(100) // "You guessed wrong."
+
 data User
-  = LoggedIn String
+  = KnownUser String
   | Anonymous
 
 userDisplayName = (u) => where(u) {
-  is LoggedIn name: name
-  is Anonymous    : "Anonymous"
+  is KnownUser name: name
+  is Anonymous     : "Anonymous"
 }
+```
+*NB* &mdash; the `_` (underscore) character allows you to skip binding to a variable. In the case where it is used at the end of a `where` ... `is _` pattern, it must be the final case, as it functions as an "otherwise", and will skip matching future `is` cases. So the following is invalid:
+
+```
+riggedGuessingGame :: Number -> Number -> String
+riggedGuessingGame = (saved, given) => (
+  where (given) {
+    is _     : "You guessed wrong."
+    is saved : "You guessed it!" // never runs
+  }
+)
 ```
 
 For [Records](#records):
